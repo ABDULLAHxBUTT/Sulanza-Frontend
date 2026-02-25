@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Services | Sulanaza Tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+
+<style>
+    :root {
+        --bg-black: #000000;
+        --nav-blue: #2563eb;
+        --glass-bg: #111111; /* Thora dark rakha hai taake glow nazar aaye */
+        --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg-black); color: white; font-family: 'Poppins', sans-serif; margin: 0; overflow-x: hidden; }
+
+    /* --- NAVBAR --- */
+    nav {
+   background: rgba(0, 0, 0, 0.95); /* Transparent rakhein taake hero ka white background dikhe */
+    backdrop-filter: blur(10px);
+    width: 95%;
+    max-width: 1200px;
+    margin: 20px auto; /* Isko auto rakhein center ke liye */
+   padding: 20px 25px !important; 
+    min-height: 90px !important; /* Isse height confirm barhay gi */
+    border-radius: 100px;
+    border: 1px solid rgba(0, 0, 0, 0.1); 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute; /* Sticky se Absolute/Fixed kar dein */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+    .logo { color: #fff; font-weight: 800; font-size: 22px; text-decoration: none; min-width: 180px; }
+    .logo span { color: var(--nav-blue); }
+
+    .nav-links { 
+        display: flex; gap: 25px; list-style: none; margin: 0; padding: 0;
+        flex-grow: 1; justify-content: center; align-items: center; 
+    }
+
+    .nav-links a { color: #ccc; text-decoration: none; font-size: 14px; transition: 0.3s; }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-btn-wrapper { min-width: 180px; text-align: right; }
+
+.nav-btn {
+    background: linear-gradient(135deg, #2253bd, #1c3972);
+    padding: 10px 28px;
+    border-radius: 50px;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+    /* --- HEADER --- */
+    .services-header {
+        padding: 200px 0 100px; text-align: center;
+        background: radial-gradient(circle at center, #111 0%, #000 100%);
+    }
+    .services-header h1 { font-size: 4rem; font-weight: 800; margin-bottom: 20px; }
+
+    /* --- SERVICE ROWS --- */
+    .service-row {
+        padding: 100px 0;
+        display: flex; align-items: center;
+        position: relative;
+    }
+
+    .service-image-box { position: relative; z-index: 1; }
+
+    .service-image-box img { 
+        width: 100%; border-radius: 30px; 
+        height: 450px; object-fit: cover;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    /* --- SPECIFIC OUTER GLOW BOX (AS PER YOUR IMAGE) --- */
+    .service-text { 
+        padding: 50px; 
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 30px;
+        margin-left: -100px; /* Overlap effect */
+        position: relative;
+        z-index: 2;
+        
+        /* Neon Blue Outer Glow */
+        box-shadow: 0 0 25px rgba(37, 99, 235, 0.2), 
+                    0 0 60px rgba(37, 99, 235, 0.4); 
+        
+        transition: 0.5s ease;
+    }
+
+    .flex-md-row-reverse .service-text { margin-left: 0; margin-right: -100px; }
+
+    .service-row:hover .service-text {
+        box-shadow: 0 0 35px rgba(37, 99, 235, 0.4), 
+                    0 0 90px rgba(37, 99, 235, 0.6);
+        transform: translateY(-10px);
+        border-color: rgba(37, 99, 235, 0.5);
+    }
+
+    /* Heading Style with Underline (Image style) */
+    .service-text h2 { 
+        font-size: 2.2rem; 
+        font-weight: 700; 
+        margin-bottom: 10px; 
+        color: #fff; 
+    }
+
+    .service-text h2::after {
+        content: '';
+        display: block;
+        width: 100%; /* Lambi line */
+        height: 1.5px;
+        background: rgba(255, 255, 255, 0.2);
+        margin-top: 15px;
+        margin-bottom: 25px;
+    }
+
+    .service-text p { color: #aaa; font-size: 1.05rem; line-height: 1.7; margin: 0; }
+
+    /* --- GET IN TOUCH BUTTON --- */
+    .get-in-touch-btn {
+        background: linear-gradient(to right, #2563eb, #1c3972);
+        color: white;
+        padding: 10px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        margin-top: 30px;
+        box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        transition: 0.3s;
+    }
+
+    .get-in-touch-btn:hover {
+        color: white;
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+    }
+
+    /* Animation */
+    .reveal { opacity: 0; transition: all 1s ease; }
+    .reveal.active { opacity: 1; transform: translate(0, 0) !important; }
+    .from-left { transform: translateX(-100px); }
+    .from-right { transform: translateX(100px); }
+
+    @media (max-width: 991px) {
+        .nav-links { display: none; }
+        .service-row { flex-direction: column !important; padding: 40px 0; }
+        .service-text { margin: -60px 20px 0 20px !important; padding: 30px; text-align: center; }
+        .service-image-box img { height: 300px; }
+        .services-header h1 { font-size: 2.5rem; }
+    }
+
+    /* Button se underline effect khatam karne ke liye */
+.nav-btn::after {
+    display: none !important;
+}
+
+.nav-btn {
+    text-decoration: none !important; /* Kisi bhi qism ki default underline hatane ke liye */
+}
+</style>
+</head>
+<body>
+
+    <nav>
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="upload/logo.png" alt="Sulanza Tech Logo" height="40">
+    </a>
+    
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" style="color:#fff; font-weight:bold;">Services</a></li>
+        <li><a href="our-project.html">Our Projects</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="contact.html"  >Contact</a></li>
+
+        <li class="mobile-only-item">
+            <a href="pricing.html" class="nav-btn">PRICING PLAN</a>
+        </li>
+    </ul>
+
+    <a href="pricing.html" class="nav-btn pc-only-btn">PRICING PLAN</a>
+
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+</nav>
+
+    <header class="services-header">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">Our Solutions</h1>
+            <p class="text-secondary">We offer a wide range of premium digital services</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row service-row reveal from-left">
+    <div class="col-md-7 service-image-box">
+        <img src="upload/website-development.webp" alt="Web Dev">
+    </div>
+    <div class="col-md-5 service-text">
+        <h2>Website <br> Development</h2>
+        <p>Build your brand with a powerful, custom-designed website.
+            We develop responsive and high-performance websites using WordPress, Shopify, or custom code. </p><br>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>    </div>
+</div>
+        <div class="row service-row flex-md-row-reverse reveal from-right">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/wesbitmanagment.webp" alt="Management">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Website <br> Management</h2>
+                <p>We handle the backend while you focus on growth.
+From plugin updates and order processing to fixing bugs and managing content.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row reveal from-left">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/website-editing-and optimization.jpg" alt="Optimization">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Website Editing <br> & Optimization</h2>
+                <p>Don’t let a slow site lose your customers.
+We enhance website speed, responsiveness, and performance by optimizing code, images, caching, and core web vitals.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row flex-md-row-reverse reveal from-right">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/graphic-design.webp" alt="Graphics">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Graphic Design</h2>
+                <p>
+Designs that grab attention and leave an impression.
+We create high-impact visuals , from social media creatives to print materials , crafted to suit your brand’s voice.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row reveal from-left">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/logo&identity.webp" alt="Logo">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Logo & Identity <br> Design</h2>
+                <p>Build a brand people remember.
+We design professional logos and complete identity systems, including color palettes, typography, and brand guidelines.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row flex-md-row-reverse reveal from-right">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/video-editig.webp" alt="Video">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Video Editing</h2>
+                <p>Polish your videos with storytelling and style.
+We turn raw footage into scroll-stopping content with Engaging visuals. Professional finish—perfect for Reels, YouTube, or brand promos.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row reveal from-left">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/social-media&marketing.webp" alt="SMM">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Social Media <br> Marketing</h2>
+                <p>Convert clicks into clients with strategic ad campaigns.
+We create and run paid ads across Facebook, Instagram, Meta—designed to boost engagement, leads, and sales.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row flex-md-row-reverse reveal from-right">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/social-mediamanagment.jpg" alt="SMM Mgmt">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Social Media <br> Management</h2>
+                <p>
+You relax, we handle the online buzz.
+We manage your social media accounts daily posting, replying, scheduling, and ensuring your brand remains consistent and your community engaged.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row reveal from-left">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/socialmediacontentcreation.webp" alt="Content">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Social Media Content <br> Creation</h2>
+                <p>Bring your brand to life with unique, engaging content.
+We design custom posts, stories, carousels, and reels that align with your audience and goals.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row flex-md-row-reverse reveal from-right">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/webhosting-solution.webp" alt="Hosting">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Web Hosting <br> Solutions</h2>
+                <p>Fast, secure, and scalable hosting—always online.
+We provide high-performance hosting with strong uptime, fast speeds, and full support.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row reveal from-left">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/blog&contentwriting.webp" alt="Blog">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Blog & Content <br> Writing</h2>
+                <p>Words that connect, convert, and rank.
+We write SEO-optimized blog posts, product descriptions, and website content tailored to your brand.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row flex-md-row-reverse reveal from-right">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/domain-registeration.webp" alt="Domain">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Domain <br> Registration</h2>
+                <p>Claim the perfect domain for your brand.
+We help you register, renew, and secure the best domain names—easy to remember, SEO-friendly, and fully branded.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row reveal from-left">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/bussiness-email-setup1.webp" alt="Email">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Business Email <br> Setup</h2>
+                <p>Boost credibility with professional email addresses.
+We set up secure business emails with spam filters, mobile access, and storage. A small detail that makes a big difference in trust and professionalism.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+
+        <div class="row service-row flex-md-row-reverse reveal from-right">
+            <div class="col-md-6 service-image-box">
+                <img src="upload/seo2.webp" alt="SEO">
+            </div>
+            <div class="col-md-6 service-text">
+                <h2>Search Engine <br> Optimization (SEO)</h2>
+                <p>Climb Google rankings and grow organically.
+We optimize your website for search visibility—covering on-page SEO, technical audits, keywords, and backlinks.</p>
+<div style="text-align: center; width: 100%; margin: 20px 0;">
+    <a href="https://api.whatsapp.com/send/?phone=923350008324&text=Hi%21+I%27m+interested+in+your+Website+Development+services.+Can+you+share+more+details+with+me%3F&type=phone_number&app_absent=0" target="_blank" style="text-decoration: none; display: inline-block;">
+        <button type="button" class="nav-btn" style="display: block; margin: 0 auto; float: none;">
+            GET IN TOUCH
+        </button>
+    </a>
+</div>            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-5 text-secondary border-top border-dark">
+        Developed by Sulanaza Tech © 2025
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+
+     <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+</script>
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+
+/* --- 1. Basic Navbar Styling --- */
+nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 12px 40px !important;
+    position: relative;
+    height: 80px;
+    background-color: #000; /* Aapka background color */
+}
+
+/* Logo setup */
+.navbar-brand {
+    flex: 0 0 auto;
+    z-index: 10;
+}
+
+/* --- 2. Desktop Settings (769px and above) --- */
+@media (min-width: 769px) {
+    /* Links ko screen ke bilkul center mein lock karna */
+    .nav-links {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        display: flex !important;
+        gap: 30px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-links li a {
+        font-weight: 800 !important;
+        font-size: 15px !important;
+        color: #ccc;
+        text-decoration: none;
+        text-transform: none !important; /* No Uppercase */
+    }
+
+    /* PC par sirf bahar wala button dikhega */
+    .pc-only-btn {
+        display: inline-block !important;
+        z-index: 10;
+    }
+
+    /* Menu ke andar wala button PC par hide */
+    .mobile-only-item {
+        display: none !important;
+    }
+
+    .menu-toggle {
+        display: none !important;
+    }
+}
+
+/* --- 3. Mobile Settings (768px and below) --- */
+@media (max-width: 768px) {
+    .pc-only-btn {
+        display: none !important; /* Bahar wala button hide */
+    }
+
+    .menu-toggle {
+        display: block !important;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    /* Hamburger Menu ki Styling */
+    .nav-links {
+        display: none; /* JS isay 'active' class se show karega */
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        padding: 20px;
+        text-align: center;
+        z-index: 100;
+    }
+
+    /* Jab Hamburger khulay toh ye class trigger hogi */
+    .nav-links.active {
+        display: flex !important;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .nav-links li a {
+        font-size: 18px;
+        text-transform: none !important;
+    }
+
+    /* Menu ke andar wala button mobile par dikhega */
+    .mobile-only-item {
+        display: block !important;
+    }
+}
+
+
+
